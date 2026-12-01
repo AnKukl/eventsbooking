@@ -70,6 +70,14 @@ e2e регистрируют организатора, поэтому стек �
 (`e2e-*@example.com`) и события; убрать их из локальной базы:
 `docker exec -i eventsbooking-postgres psql -U postgres -d eventsbooking < frontend/e2e/cleanup.sql`.
 
+## Бесплатные места на карте
+
+Карта показывает бесплатные места Труймяста (смотровые площадки, рынки, архитектура, памятники) и бесплатные события.
+Места загружаются при старте из [src/main/resources/seed/free-places-trojmiasto.json](src/main/resources/seed/free-places-trojmiasto.json)
+(повторный старт не создаёт дублей; `SEED_FREE_PLACES=false` выключает загрузку). Сид собирается вручную из
+OpenStreetMap: `python scripts/import-free-places.py` (Overpass API; `--input` — сохранённый ответ), в CI не запускается.
+Данные © OpenStreetMap contributors, ODbL 1.0. Подробности — решение 019 в [docs/decisions.md](docs/decisions.md).
+
 ## OpenAPI и Swagger UI
 
 После запуска (порт 8080 по умолчанию):
@@ -120,6 +128,7 @@ flowchart LR
 | GET | `/api/organizer/events/{id}/bookings?page=0&size=20` | `ORGANIZER`, только автор | брони события без email и телефона (участник: `id` и имя) |
 | GET | `/api/organizer/analytics?range=7d` | `ORGANIZER` | продано, выручка и заполненность за `1d`–`365d` (считается SQL-запросом) |
 | GET | `/api/media/{имя}` | открыт | загруженное фото (имя из ответа загрузки), кэшируется на год |
+| GET | `/api/map/points?minLat=&minLng=&maxLat=&maxLng=&freeOnly=false` | открыт (гость и пользователь) | точки карты в прямоугольнике: бесплатные места (`kind: PLACE`, с `category`) и ещё не начавшиеся события; `freeOnly=true` оставляет только бесплатное. Поля: `id, kind, title, category, isFree, latitude, longitude, shortDescription, imageUrl` и `date` (только у события); ничего о местах и бронях. Неверный прямоугольник — `400`. `Cache-Control: public, max-age=300`, не больше 500 точек |
 | GET | `/api/events/{id}/preview` | открыт (гость и пользователь) | данные предпросмотра: `shortDescription`, `audienceFit`, `audienceNotFit`, `media`; `Cache-Control: max-age=300`, `ETag`, `304` по `If-None-Match` |
 | POST | `/api/events` | `ORGANIZER` | создать мероприятие (организатор = текущий пользователь); необязательные поля предпросмотра: `shortDescription` (≤160), `audienceFit` (≤4 строк по ≤100), `audienceNotFit` (≤3), `media` (≤6 картинок `{url, alt}`, первая — обложка, только `http(s)`) |
 | PUT | `/api/events/{id}` | `ORGANIZER`, только автор | изменить мероприятие; поля предпросмотра, которых нет в теле, не меняются, пустой список очищает |
