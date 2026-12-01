@@ -112,3 +112,28 @@
   .title { font-size: 34px; }
   .audience { grid-template-columns: 1fr; }
 }
+
+/* no photo (a place from OpenStreetMap has none): the page colours instead */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--photo-placeholder);
+}
+
+/* touch only: there is no Escape and no pointer to move away */
+.close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border: var(--glass-border);
+  border-radius: var(--radius-circle);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--dark);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}

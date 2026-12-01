@@ -6,6 +6,7 @@ import { useFavorite } from '../../api/favorites'
 import { usePreview } from '../../api/preview'
 import { useMe } from '../../api/session'
 import { useToast } from '../../components/toast/Toast'
+import { CATEGORY_LABEL } from '../../api/map'
 import { price, seatsLeft, seatsText, whenTitle } from '../home/format'
 import { WaitlistModal } from './WaitlistModal'
 import styles from './EventPage.module.css'
@@ -43,6 +44,7 @@ export function EventPage() {
   }
 
   const item = event.data
+  if (item.kind === 'PLACE') return <PlaceView place={item} photo={preview.data?.media?.[0]} />
   const left = seatsLeft(item)
   const soldOut = item.seatStatus === 'SOLD_OUT' || left === 0
   const chip = price(item)
@@ -130,6 +132,49 @@ export function EventPage() {
         </div>
       </div>
       {waitlist && <WaitlistModal event={item} onClose={() => setWaitlist(false)} />}
+    </>
+  )
+}
+
+/** A place from the map: free to visit, nothing to book, no date (it is always there). */
+function PlaceView({ place, photo }: {
+  place: NonNullable<ReturnType<typeof useEvent>['data']>
+  photo?: { url?: string; alt?: string }
+}) {
+  return (
+    <>
+      <Link to="/map" className={styles.back}>← На карту</Link>
+      <div className={styles.layout}>
+        <div className={styles.photo}>
+          {(photo?.url || place.coverUrl) && <img src={photo?.url ?? place.coverUrl} alt={photo?.alt ?? place.title ?? ''} />}
+        </div>
+
+        <div className={styles.side}>
+          <span className={styles.when}>{place.category ? CATEGORY_LABEL[place.category] : 'Место'}</span>
+          <h1 className={styles.title}>{place.title}</h1>
+
+          <div className={styles.buttons}>
+            <Link to={`/map?event=${place.id}`} className={styles.outline}>
+              На карте
+            </Link>
+          </div>
+
+          <div className={styles.card}>
+            <div className={styles.priceRow}>
+              <span>Вход</span>
+              <span className={styles.price}>Бесплатно</span>
+            </div>
+            <span className={styles.note}>Бронировать не нужно: приходите в любое время.</span>
+          </div>
+
+          {place.shortDescription && (
+            <div className={styles.details}>
+              <p className={styles.description}>{place.shortDescription}</p>
+            </div>
+          )}
+          <span className={styles.note}>Данные о месте: © OpenStreetMap contributors</span>
+        </div>
+      </div>
     </>
   )
 }
