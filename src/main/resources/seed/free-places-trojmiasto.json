@@ -1,0 +1,1461 @@
+{
+  "source": "OpenStreetMap via the Overpass API, scripts/import-free-places.py",
+  "license": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "osmDataAt": "2026-12-01T21:34:23Z",
+  "bbox": {
+    "south": 54.27,
+    "west": 18.43,
+    "north": 54.62,
+    "east": 18.8
+  },
+  "places": [
+    {
+      "ref": "osm:node/10003270188",
+      "title": "Widok na lwy",
+      "category": "VIEWPOINT",
+      "latitude": 54.409528,
+      "longitude": 18.540362,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/10005226517",
+      "title": "Widok na Maćkowy",
+      "category": "VIEWPOINT",
+      "latitude": 54.305112,
+      "longitude": 18.59576,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/10059736342",
+      "title": "Widok na Katedrę Oliwską",
+      "category": "VIEWPOINT",
+      "latitude": 54.410593,
+      "longitude": 18.554884,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/10684185414",
+      "title": "Widok na Emaus",
+      "category": "VIEWPOINT",
+      "latitude": 54.35159,
+      "longitude": 18.605314,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/10707951570",
+      "title": "Widok na Brętowo",
+      "category": "VIEWPOINT",
+      "latitude": 54.366272,
+      "longitude": 18.574582,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/10861402681",
+      "title": "Góra Mamuta",
+      "category": "VIEWPOINT",
+      "latitude": 54.555014,
+      "longitude": 18.516093,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/11106087356",
+      "title": "Widok na Zakoniczyn",
+      "category": "VIEWPOINT",
+      "latitude": 54.32307,
+      "longitude": 18.588294,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/11708608173",
+      "title": "Widok na Rębowo",
+      "category": "VIEWPOINT",
+      "latitude": 54.326176,
+      "longitude": 18.559868,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/11911741136",
+      "title": "Spojrzenie na Gdańsk",
+      "category": "VIEWPOINT",
+      "latitude": 54.349706,
+      "longitude": 18.604704,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/12521728305",
+      "title": "Widok na Orłowo i Redłowo",
+      "category": "VIEWPOINT",
+      "latitude": 54.48261,
+      "longitude": 18.529078,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/12596650373",
+      "title": "Widok na Nowiec",
+      "category": "VIEWPOINT",
+      "latitude": 54.366696,
+      "longitude": 18.55836,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/12962284412",
+      "title": "Taras widokowy nr 2",
+      "category": "VIEWPOINT",
+      "latitude": 54.403309,
+      "longitude": 18.684049,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/12962284413",
+      "title": "Taras widokowy nr 1",
+      "category": "VIEWPOINT",
+      "latitude": 54.403627,
+      "longitude": 18.683612,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/13114417731",
+      "title": "Pomnik Poległych Stoczniowców 1970",
+      "category": "CULTURE",
+      "latitude": 54.360534,
+      "longitude": 18.64903,
+      "shortDescription": "Памятник под открытым небом. Подойти и посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/1340071411",
+      "title": "Westerplatte",
+      "category": "CULTURE",
+      "latitude": 54.406343,
+      "longitude": 18.67702,
+      "shortDescription": "Место исторического сражения. Территорию можно осмотреть бесплатно."
+    },
+    {
+      "ref": "osm:node/1346253521",
+      "title": "Krzyż na Kamiennej Górze",
+      "category": "CULTURE",
+      "latitude": 54.515465,
+      "longitude": 18.544016,
+      "shortDescription": "Памятник под открытым небом. Подойти и посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/14099868456",
+      "title": "Królewskie Wzgórze",
+      "category": "VIEWPOINT",
+      "latitude": 54.446145,
+      "longitude": 18.555399,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/14212875945",
+      "title": "Zamek w Gdańsku",
+      "category": "ARCHITECTURE",
+      "latitude": 54.353825,
+      "longitude": 18.659813,
+      "shortDescription": "Руины исторического сооружения под открытым небом. Посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/1781635965",
+      "title": "Wzgórze Augusty",
+      "category": "VIEWPOINT",
+      "latitude": 54.452299,
+      "longitude": 18.551487,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/1782561083",
+      "title": "Wzgórze Następcy Tronu",
+      "category": "VIEWPOINT",
+      "latitude": 54.37314,
+      "longitude": 18.607596,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/1827633315",
+      "title": "Pomnik Ludziom Morza",
+      "category": "CULTURE",
+      "latitude": 54.532978,
+      "longitude": 18.547114,
+      "shortDescription": "Памятник под открытым небом. Подойти и посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/1878046727",
+      "title": "Wzniesienie Strzeleckie",
+      "category": "VIEWPOINT",
+      "latitude": 54.444786,
+      "longitude": 18.549229,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/2292713651",
+      "title": "Klif Orłowski",
+      "category": "VIEWPOINT",
+      "latitude": 54.484921,
+      "longitude": 18.567582,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/2297191922",
+      "title": "Glinna Góra",
+      "category": "VIEWPOINT",
+      "latitude": 54.434787,
+      "longitude": 18.546298,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/2310720398",
+      "title": "Łysa Góra",
+      "category": "VIEWPOINT",
+      "latitude": 54.443144,
+      "longitude": 18.540626,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/2771862996",
+      "title": "Góra Ujeścisko",
+      "category": "VIEWPOINT",
+      "latitude": 54.328523,
+      "longitude": 18.603832,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/288410461",
+      "title": "Góra Studencka",
+      "category": "VIEWPOINT",
+      "latitude": 54.442383,
+      "longitude": 18.464686,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/2983276299",
+      "title": "Kładka nad Estakadą",
+      "category": "VIEWPOINT",
+      "latitude": 54.523043,
+      "longitude": 18.476016,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/2983787901",
+      "title": "Ratusz Głównego Miasta",
+      "category": "VIEWPOINT",
+      "latitude": 54.348791,
+      "longitude": 18.652659,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/304519543",
+      "title": "Pachołek",
+      "category": "VIEWPOINT",
+      "latitude": 54.41167,
+      "longitude": 18.550771,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/3105950502",
+      "title": "Zimowy punkt widokowy",
+      "category": "VIEWPOINT",
+      "latitude": 54.399281,
+      "longitude": 18.554294,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/3723363303",
+      "title": "Pomnik Antoniego Abrahama",
+      "category": "CULTURE",
+      "latitude": 54.522031,
+      "longitude": 18.543012,
+      "shortDescription": "Памятник под открытым небом. Подойти и посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/4321211488",
+      "title": "Widok na Kukawkę",
+      "category": "VIEWPOINT",
+      "latitude": 54.446325,
+      "longitude": 18.461988,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/4354236808",
+      "title": "Widok na lwy",
+      "category": "VIEWPOINT",
+      "latitude": 54.410326,
+      "longitude": 18.54092,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/463564935",
+      "title": "Pomnik Obrońców Wybrzeża",
+      "category": "CULTURE",
+      "latitude": 54.406701,
+      "longitude": 18.666969,
+      "shortDescription": "Памятник под открытым небом. Подойти и посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/4920942756",
+      "title": "Widok III. Nad Kaczym Dołkiem",
+      "category": "VIEWPOINT",
+      "latitude": 54.372222,
+      "longitude": 18.603333,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/4958492958",
+      "title": "Widok II. Podleśna Polana",
+      "category": "VIEWPOINT",
+      "latitude": 54.372724,
+      "longitude": 18.588938,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/4961525341",
+      "title": "Widok IV. Wronia Górka",
+      "category": "VIEWPOINT",
+      "latitude": 54.36182,
+      "longitude": 18.632167,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/4961525342",
+      "title": "Widok V. Spod Ślimaka",
+      "category": "VIEWPOINT",
+      "latitude": 54.369348,
+      "longitude": 18.603917,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/4961525343",
+      "title": "Widok I. Dwór I",
+      "category": "VIEWPOINT",
+      "latitude": 54.404139,
+      "longitude": 18.556991,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/4961541287",
+      "title": "Widok VI. Wzgórze Bitwy Oliwskiej",
+      "category": "VIEWPOINT",
+      "latitude": 54.413029,
+      "longitude": 18.550736,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5212134925",
+      "title": "Dawna skocznia",
+      "category": "VIEWPOINT",
+      "latitude": 54.398834,
+      "longitude": 18.526167,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5619760086",
+      "title": "Park Na Zboczu",
+      "category": "VIEWPOINT",
+      "latitude": 54.346052,
+      "longitude": 18.605947,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5641722940",
+      "title": "Widok X. \"Natalia\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.347391,
+      "longitude": 18.633746,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5641722941",
+      "title": "Widok VII. \"Tomasz\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.411414,
+      "longitude": 18.551031,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5641722942",
+      "title": "Widok VIII. \"Andrzej\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.403763,
+      "longitude": 18.531088,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5712260877",
+      "title": "Widok XI. \"Katarzyna\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.372689,
+      "longitude": 18.606473,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5818153659",
+      "title": "Widok XII. \"Jerzy\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.31905,
+      "longitude": 18.625393,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5819926349",
+      "title": "Widok XIII. \"Antoni\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.368778,
+      "longitude": 18.617721,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/5844642134",
+      "title": "Bastion Żubr",
+      "category": "VIEWPOINT",
+      "latitude": 54.339139,
+      "longitude": 18.648899,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/614776544",
+      "title": "Małe Bieszczady",
+      "category": "VIEWPOINT",
+      "latitude": 54.39363,
+      "longitude": 18.54064,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6210132724",
+      "title": "Lisie Wzgórze",
+      "category": "VIEWPOINT",
+      "latitude": 54.448063,
+      "longitude": 18.551342,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6445383574",
+      "title": "Widok na Demptowo",
+      "category": "VIEWPOINT",
+      "latitude": 54.531168,
+      "longitude": 18.460276,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6488016352",
+      "title": "Widok na Strzyżę i Zaspę",
+      "category": "VIEWPOINT",
+      "latitude": 54.385717,
+      "longitude": 18.57621,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6566480708",
+      "title": "Żuraw M3",
+      "category": "VIEWPOINT",
+      "latitude": 54.364101,
+      "longitude": 18.653725,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6779031048",
+      "title": "Bazar Natury",
+      "category": "FAIR",
+      "latitude": 54.473181,
+      "longitude": 18.556111,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:node/6900722226",
+      "title": "Widok XV. \"Joanna\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.380822,
+      "longitude": 18.581369,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6985158191",
+      "title": "Widok XIV. \"Ewelina\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.407712,
+      "longitude": 18.643327,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/6985338251",
+      "title": "Punkt Humboldta",
+      "category": "VIEWPOINT",
+      "latitude": 54.410841,
+      "longitude": 18.658899,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/7023698002",
+      "title": "Widok XVI. \"Maciej\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.350606,
+      "longitude": 18.622595,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/7188032985",
+      "title": "Punkt widokowy na Dolinę Ewy",
+      "category": "VIEWPOINT",
+      "latitude": 54.407789,
+      "longitude": 18.524552,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/7629212184",
+      "title": "Ślimak",
+      "category": "VIEWPOINT",
+      "latitude": 54.381077,
+      "longitude": 18.577236,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/8297340455",
+      "title": "Widok XVII. \"Hugo\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.289649,
+      "longitude": 18.634094,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/8299937432",
+      "title": "Widok XVIII. \"Totwenek\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.361549,
+      "longitude": 18.612331,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/8331347314",
+      "title": "Zakręt Pięciu Gwizdków",
+      "category": "CULTURE",
+      "latitude": 54.401663,
+      "longitude": 18.681179,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:node/8814578270",
+      "title": "Dawne stanowisko FLAK (1945)",
+      "category": "VIEWPOINT",
+      "latitude": 54.37973,
+      "longitude": 18.577922,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/8893685819",
+      "title": "Cypelek",
+      "category": "VIEWPOINT",
+      "latitude": 54.377992,
+      "longitude": 18.564013,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/899128882",
+      "title": "Pomnik Josepha Conrada",
+      "category": "CULTURE",
+      "latitude": 54.518538,
+      "longitude": 18.558634,
+      "shortDescription": "Памятник под открытым небом. Подойти и посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:node/9045736129",
+      "title": "Bycze Wzgórze",
+      "category": "VIEWPOINT",
+      "latitude": 54.374221,
+      "longitude": 18.572674,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9061187053",
+      "title": "Widok na żwirownię",
+      "category": "VIEWPOINT",
+      "latitude": 54.398332,
+      "longitude": 18.558157,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9505954804",
+      "title": "Widok na Suchanino",
+      "category": "VIEWPOINT",
+      "latitude": 54.360499,
+      "longitude": 18.59713,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9510407655",
+      "title": "Widok na Wzgórze Św. Maksymilana",
+      "category": "VIEWPOINT",
+      "latitude": 54.50345,
+      "longitude": 18.530112,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9856668500",
+      "title": "Koral",
+      "category": "VIEWPOINT",
+      "latitude": 54.393437,
+      "longitude": 18.534689,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9916862774",
+      "title": "Widok na Łostowice",
+      "category": "VIEWPOINT",
+      "latitude": 54.324652,
+      "longitude": 18.589737,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9928145802",
+      "title": "Widok na Morenę",
+      "category": "VIEWPOINT",
+      "latitude": 54.349679,
+      "longitude": 18.57534,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9928221634",
+      "title": "Nynkowska Góra",
+      "category": "VIEWPOINT",
+      "latitude": 54.338536,
+      "longitude": 18.5538,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:node/9971301566",
+      "title": "Widok na Główne Miasto",
+      "category": "VIEWPOINT",
+      "latitude": 54.345937,
+      "longitude": 18.640885,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:relation/10104888",
+      "title": "Spichlerz Trupia Czaszka",
+      "category": "ARCHITECTURE",
+      "latitude": 54.344343,
+      "longitude": 18.654591,
+      "shortDescription": "Старый портовый амбар, памятник торгового прошлого города. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:relation/19416034",
+      "title": "Molo w Brzeźnie",
+      "category": "CULTURE",
+      "latitude": 54.414135,
+      "longitude": 18.624925,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:relation/2217511",
+      "title": "Zespół dworsko-krajobrazowy Kolibki",
+      "category": "CULTURE",
+      "latitude": 54.473286,
+      "longitude": 18.556255,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:relation/3517159",
+      "title": "Opactwo Cystersów w Oliwie",
+      "category": "ARCHITECTURE",
+      "latitude": 54.410677,
+      "longitude": 18.558673,
+      "shortDescription": "Исторический монастырский комплекс. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:relation/364676",
+      "title": "Dyrekcja Kolei w Gdańsku",
+      "category": "CULTURE",
+      "latitude": 54.359423,
+      "longitude": 18.646203,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/1007470043",
+      "title": "Sanktuarium Matki Bożej Brzemiennej w Gdańsku Matemblewie",
+      "category": "CULTURE",
+      "latitude": 54.367192,
+      "longitude": 18.544385,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/1020824238",
+      "title": "Orange Góra Donas",
+      "category": "VIEWPOINT",
+      "latitude": 54.469369,
+      "longitude": 18.437109,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:way/102698534",
+      "title": "Gulden",
+      "category": "FAIR",
+      "latitude": 54.421056,
+      "longitude": 18.571858,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/103769427",
+      "title": "Rynek w Oliwie",
+      "category": "FAIR",
+      "latitude": 54.408306,
+      "longitude": 18.559463,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/104729529",
+      "title": "Baszta Pod Zrębem",
+      "category": "ARCHITECTURE",
+      "latitude": 54.342474,
+      "longitude": 18.648291,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/105212700",
+      "title": "Kościół pw. Świętego Ignacego Loyoli",
+      "category": "ARCHITECTURE",
+      "latitude": 54.33389,
+      "longitude": 18.634188,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/107256391",
+      "title": "Dwór Ernsttal",
+      "category": "ARCHITECTURE",
+      "latitude": 54.406807,
+      "longitude": 18.538138,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/111765880",
+      "title": "Kościół pw. Świętego Jana Bosko",
+      "category": "ARCHITECTURE",
+      "latitude": 54.323112,
+      "longitude": 18.632885,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/112003716",
+      "title": "Dwór Olszynka",
+      "category": "ARCHITECTURE",
+      "latitude": 54.332976,
+      "longitude": 18.657582,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/115791910",
+      "title": "Dworek Sierakowskich",
+      "category": "ARCHITECTURE",
+      "latitude": 54.444556,
+      "longitude": 18.563069,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/116815111",
+      "title": "Pałac w Leźnie",
+      "category": "ARCHITECTURE",
+      "latitude": 54.344535,
+      "longitude": 18.433748,
+      "shortDescription": "Замок или его сохранившаяся часть. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/1201817843",
+      "title": "Stanowisko obserwacyjne \"Bysewo\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.376308,
+      "longitude": 18.464219,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:way/121394325",
+      "title": "Polsat Plus Arena Gdańsk",
+      "category": "CULTURE",
+      "latitude": 54.389965,
+      "longitude": 18.640304,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/123501892",
+      "title": "Kościół pw. Świętego Jerzego",
+      "category": "ARCHITECTURE",
+      "latitude": 54.443212,
+      "longitude": 18.563876,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/124558898",
+      "title": "Brama Straganiarska",
+      "category": "ARCHITECTURE",
+      "latitude": 54.352185,
+      "longitude": 18.657784,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/124756177",
+      "title": "Baszta Łabędź",
+      "category": "ARCHITECTURE",
+      "latitude": 54.353401,
+      "longitude": 18.658064,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/124814007",
+      "title": "Montownia Lofts & Experience",
+      "category": "ARCHITECTURE",
+      "latitude": 54.359628,
+      "longitude": 18.654181,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/125199666",
+      "title": "Brama Świętojańska",
+      "category": "ARCHITECTURE",
+      "latitude": 54.351467,
+      "longitude": 18.657751,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/125391431",
+      "title": "Baszta Słomiana",
+      "category": "ARCHITECTURE",
+      "latitude": 54.350527,
+      "longitude": 18.648635,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/126326097",
+      "title": "Bazylika Kolegiacka (Morska) Najświętszej Maryi Panny Królowej Polski",
+      "category": "ARCHITECTURE",
+      "latitude": 54.517775,
+      "longitude": 18.54244,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/129584808",
+      "title": "Bastion św. Gertrudy",
+      "category": "CULTURE",
+      "latitude": 54.340545,
+      "longitude": 18.645304,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/129584809",
+      "title": "Bastion Żubr",
+      "category": "CULTURE",
+      "latitude": 54.33876,
+      "longitude": 18.649722,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/129584812",
+      "title": "Brama Nizinna",
+      "category": "ARCHITECTURE",
+      "latitude": 54.340123,
+      "longitude": 18.647475,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/136539610",
+      "title": "Miejskie Hale Targowe w Gdyni",
+      "category": "FAIR",
+      "latitude": 54.522607,
+      "longitude": 18.533751,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/136887071",
+      "title": "Magazyn Długoterminowy \"H\"",
+      "category": "ARCHITECTURE",
+      "latitude": 54.52849,
+      "longitude": 18.534217,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/140381329",
+      "title": "Kościół pw. Świętego Jakuba",
+      "category": "CULTURE",
+      "latitude": 54.411792,
+      "longitude": 18.556792,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/1419618713",
+      "title": "ORP Sokół",
+      "category": "CULTURE",
+      "latitude": 54.515454,
+      "longitude": 18.548585,
+      "shortDescription": "Исторический корабль у причала. Посмотреть с набережной можно бесплатно."
+    },
+    {
+      "ref": "osm:way/1429934090",
+      "title": "Szaniec Jezuicki",
+      "category": "ARCHITECTURE",
+      "latitude": 54.336475,
+      "longitude": 18.632269,
+      "shortDescription": "Укрепление прошлых веков. Территорию снаружи можно осмотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/143108640",
+      "title": "Kościół pw. Świętego Jana",
+      "category": "ARCHITECTURE",
+      "latitude": 54.351876,
+      "longitude": 18.656342,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/144731963",
+      "title": "Złota Brama",
+      "category": "ARCHITECTURE",
+      "latitude": 54.349672,
+      "longitude": 18.648021,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/1536791051",
+      "title": "Port morski Hel",
+      "category": "CULTURE",
+      "latitude": 54.601398,
+      "longitude": 18.80292,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/159986844",
+      "title": "Wieża widokowa w Kolibkach",
+      "category": "VIEWPOINT",
+      "latitude": 54.467026,
+      "longitude": 18.542993,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:way/162113790",
+      "title": "Kościół pw. Świętego Michała Archanioła",
+      "category": "ARCHITECTURE",
+      "latitude": 54.547173,
+      "longitude": 18.552402,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/162498262",
+      "title": "Targowisko Miejskie nr 8",
+      "category": "FAIR",
+      "latitude": 54.554517,
+      "longitude": 18.523873,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/165928154",
+      "title": "Kościół pw. Świętej Barbary",
+      "category": "ARCHITECTURE",
+      "latitude": 54.347975,
+      "longitude": 18.663802,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/165937582",
+      "title": "Brama Żuławska",
+      "category": "ARCHITECTURE",
+      "latitude": 54.348465,
+      "longitude": 18.668955,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/166258967",
+      "title": "Baszta Wielka Stągiewna",
+      "category": "ARCHITECTURE",
+      "latitude": 54.347281,
+      "longitude": 18.659883,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/166717966",
+      "title": "Molo w Orłowie",
+      "category": "CULTURE",
+      "latitude": 54.479931,
+      "longitude": 18.56555,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/168908193",
+      "title": "Bazylika Archikatedralna Trójcy Świętej",
+      "category": "CULTURE",
+      "latitude": 54.410955,
+      "longitude": 18.558743,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/169256229",
+      "title": "Sopocki Rynek",
+      "category": "FAIR",
+      "latitude": 54.431334,
+      "longitude": 18.566227,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/170928041",
+      "title": "Kaplica pw. Wniebowzięcia Najświętszej Maryi Panny",
+      "category": "ARCHITECTURE",
+      "latitude": 54.446185,
+      "longitude": 18.567546,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/179938669",
+      "title": "Targowisko Leszczynki",
+      "category": "FAIR",
+      "latitude": 54.540461,
+      "longitude": 18.479631,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/200490860",
+      "title": "Kościół Zielonoświątkowy „Radość Życia”",
+      "category": "ARCHITECTURE",
+      "latitude": 54.34709,
+      "longitude": 18.643179,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/207626794",
+      "title": "Targowisko w Oliwie",
+      "category": "FAIR",
+      "latitude": 54.408373,
+      "longitude": 18.559662,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/226392238",
+      "title": "Baszta Biała",
+      "category": "ARCHITECTURE",
+      "latitude": 54.342807,
+      "longitude": 18.646548,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/240120228",
+      "title": "Fontanna Neptuna",
+      "category": "CULTURE",
+      "latitude": 54.348547,
+      "longitude": 18.653229,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/240128505",
+      "title": "Bazylika Świętego Mikołaja",
+      "category": "ARCHITECTURE",
+      "latitude": 54.352239,
+      "longitude": 18.652112,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/256592643",
+      "title": "Wieża Więzienna",
+      "category": "CULTURE",
+      "latitude": 54.349807,
+      "longitude": 18.647433,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/261459190",
+      "title": "Domek Abrahama",
+      "category": "ARCHITECTURE",
+      "latitude": 54.52143,
+      "longitude": 18.537462,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/261941676",
+      "title": "Pałac Opatów",
+      "category": "ARCHITECTURE",
+      "latitude": 54.411172,
+      "longitude": 18.560104,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/284658684",
+      "title": "ORP Wicher II",
+      "category": "CULTURE",
+      "latitude": 54.61356,
+      "longitude": 18.778539,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/284658686",
+      "title": "ORP Grom II",
+      "category": "CULTURE",
+      "latitude": 54.612981,
+      "longitude": 18.77741,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/292830619",
+      "title": "Kościół pw. Świętej Trójcy",
+      "category": "ARCHITECTURE",
+      "latitude": 54.345844,
+      "longitude": 18.647282,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/303551750",
+      "title": "Stanowisko obserwacyjne \"Kosmonautów\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.371226,
+      "longitude": 18.484559,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:way/304563072",
+      "title": "Stanowisko obserwacyjne \"Szybowcowa\"",
+      "category": "VIEWPOINT",
+      "latitude": 54.375747,
+      "longitude": 18.485742,
+      "shortDescription": "Смотровая точка с открытым видом. Прийти и посмотреть можно бесплатно в любое время."
+    },
+    {
+      "ref": "osm:way/314074061",
+      "title": "ruiny Kościoła pw. św. Piotra i Pawła",
+      "category": "ARCHITECTURE",
+      "latitude": 54.285148,
+      "longitude": 18.771166,
+      "shortDescription": "Руины исторического сооружения под открытым небом. Посмотреть можно бесплатно."
+    },
+    {
+      "ref": "osm:way/372264341",
+      "title": "Baszta Narożna",
+      "category": "ARCHITECTURE",
+      "latitude": 54.348593,
+      "longitude": 18.647353,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/373530779",
+      "title": "Spichlerz Oliwski",
+      "category": "ARCHITECTURE",
+      "latitude": 54.350999,
+      "longitude": 18.658981,
+      "shortDescription": "Старый портовый амбар, памятник торгового прошлого города. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/373530780",
+      "title": "Spichlerz Panna",
+      "category": "ARCHITECTURE",
+      "latitude": 54.350747,
+      "longitude": 18.658921,
+      "shortDescription": "Старый портовый амбар, памятник торгового прошлого города. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/374156466",
+      "title": "Katownia",
+      "category": "CULTURE",
+      "latitude": 54.349876,
+      "longitude": 18.64703,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/39374646",
+      "title": "Kościół pw. Świętego Piotra i Pawła",
+      "category": "ARCHITECTURE",
+      "latitude": 54.345223,
+      "longitude": 18.65059,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/39518679",
+      "title": "Brama Wyżynna",
+      "category": "ARCHITECTURE",
+      "latitude": 54.34993,
+      "longitude": 18.646525,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/46426385",
+      "title": "Bazylika Konkatedralna Wniebowzięcia Najświętszej Maryi Panny",
+      "category": "ARCHITECTURE",
+      "latitude": 54.349807,
+      "longitude": 18.653013,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/478608953",
+      "title": "Dworzec Morski",
+      "category": "ARCHITECTURE",
+      "latitude": 54.533093,
+      "longitude": 18.549106,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/483298461",
+      "title": "Rynek Elbląska",
+      "category": "FAIR",
+      "latitude": 54.348019,
+      "longitude": 18.672606,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/525186547",
+      "title": "Krzywy Domek",
+      "category": "CULTURE",
+      "latitude": 54.444338,
+      "longitude": 18.566611,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/60064079",
+      "title": "Lwi Zamek",
+      "category": "ARCHITECTURE",
+      "latitude": 54.348684,
+      "longitude": 18.651762,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/60064083",
+      "title": "Dwór Bractwa św. Jerzego",
+      "category": "ARCHITECTURE",
+      "latitude": 54.349809,
+      "longitude": 18.648024,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/60064091",
+      "title": "Brama Zielona",
+      "category": "ARCHITECTURE",
+      "latitude": 54.34794,
+      "longitude": 18.655632,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/60135829",
+      "title": "Twierdza Wisłoujście",
+      "category": "ARCHITECTURE",
+      "latitude": 54.395695,
+      "longitude": 18.679424,
+      "shortDescription": "Замок или его сохранившаяся часть. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/60145323",
+      "title": "Baszta Jacek",
+      "category": "ARCHITECTURE",
+      "latitude": 54.352847,
+      "longitude": 18.651239,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/610575144",
+      "title": "Gdański Bazar Natury",
+      "category": "FAIR",
+      "latitude": 54.382235,
+      "longitude": 18.591759,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/67850723",
+      "title": "Spichlerz Miedź",
+      "category": "ARCHITECTURE",
+      "latitude": 54.350882,
+      "longitude": 18.658952,
+      "shortDescription": "Старый портовый амбар, памятник торгового прошлого города. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/823561535",
+      "title": "Brama Żabia",
+      "category": "ARCHITECTURE",
+      "latitude": 54.347289,
+      "longitude": 18.651354,
+      "shortDescription": "Фрагмент старых городских стен. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/88467289",
+      "title": "Targowisko Miejskie Gdańsk-Wrzeszcz",
+      "category": "FAIR",
+      "latitude": 54.379034,
+      "longitude": 18.615545,
+      "shortDescription": "Городской рынок. Вход свободный, платите только за покупки."
+    },
+    {
+      "ref": "osm:way/88604927",
+      "title": "Kościół pw. Świętych Apostołów Piotra i Pawła",
+      "category": "ARCHITECTURE",
+      "latitude": 54.374944,
+      "longitude": 18.609692,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/89762807",
+      "title": "Dwór Kuźniczki",
+      "category": "ARCHITECTURE",
+      "latitude": 54.381631,
+      "longitude": 18.608834,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/92119906",
+      "title": "Dwór Młyniska",
+      "category": "ARCHITECTURE",
+      "latitude": 54.378766,
+      "longitude": 18.636387,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/93283982",
+      "title": "Kościół pw. Świętego Jakuba",
+      "category": "ARCHITECTURE",
+      "latitude": 54.358034,
+      "longitude": 18.650772,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/93731461",
+      "title": "Dwór Królewskiej Doliny",
+      "category": "ARCHITECTURE",
+      "latitude": 54.367556,
+      "longitude": 18.610723,
+      "shortDescription": "Историческая усадьба. Здание и парк вокруг можно осмотреть снаружи бесплатно."
+    },
+    {
+      "ref": "osm:way/95560912",
+      "title": "Kościół pw. Świętej Jadwigi Śląskiej",
+      "category": "ARCHITECTURE",
+      "latitude": 54.401758,
+      "longitude": 18.671831,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/95564882",
+      "title": "Morski Kościół Misyjny Niepokalanego Serca Maryi",
+      "category": "ARCHITECTURE",
+      "latitude": 54.400945,
+      "longitude": 18.677205,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/95569655",
+      "title": "Latarnia Morska Gdańsk Nowy Port",
+      "category": "CULTURE",
+      "latitude": 54.406278,
+      "longitude": 18.6612,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/96137887",
+      "title": "Kościół Bożego Ciała",
+      "category": "ARCHITECTURE",
+      "latitude": 54.358148,
+      "longitude": 18.642934,
+      "shortDescription": "Исторический храм. Снаружи смотреть бесплатно; внутрь — во время, открытое для посетителей."
+    },
+    {
+      "ref": "osm:way/96143633",
+      "title": "Kościół pw. Świętej Elżbiety",
+      "category": "ARCHITECTURE",
+      "latitude": 54.353873,
+      "longitude": 18.646077,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/96143648",
+      "title": "Dom Opatów Pelplińskich",
+      "category": "CULTURE",
+      "latitude": 54.353521,
+      "longitude": 18.646927,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/96143663",
+      "title": "Kościół pw. Świętego Józefa",
+      "category": "ARCHITECTURE",
+      "latitude": 54.354157,
+      "longitude": 18.647186,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/96145708",
+      "title": "Wielki Młyn",
+      "category": "CULTURE",
+      "latitude": 54.354033,
+      "longitude": 18.649911,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/96209716",
+      "title": "Kościół pw. Świętej Katarzyny",
+      "category": "ARCHITECTURE",
+      "latitude": 54.354124,
+      "longitude": 18.651299,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/96209723",
+      "title": "Bazylika Świętej Brygidy",
+      "category": "ARCHITECTURE",
+      "latitude": 54.354599,
+      "longitude": 18.652232,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/96637644",
+      "title": "Baszta Kotwiczników",
+      "category": "ARCHITECTURE",
+      "latitude": 54.346465,
+      "longitude": 18.654477,
+      "shortDescription": "Остатки городских укреплений. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/96702317",
+      "title": "Brama Żuraw",
+      "category": "ARCHITECTURE",
+      "latitude": 54.350567,
+      "longitude": 18.657455,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/96723937",
+      "title": "Brama św. Ducha",
+      "category": "ARCHITECTURE",
+      "latitude": 54.349879,
+      "longitude": 18.657036,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/96723943",
+      "title": "Brama Mariacka",
+      "category": "ARCHITECTURE",
+      "latitude": 54.349409,
+      "longitude": 18.656747,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/96723949",
+      "title": "Brama Chlebnicka",
+      "category": "ARCHITECTURE",
+      "latitude": 54.348675,
+      "longitude": 18.656176,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/96723966",
+      "title": "Brama Krowia",
+      "category": "ARCHITECTURE",
+      "latitude": 54.346924,
+      "longitude": 18.654979,
+      "shortDescription": "Историческая городская брама. Пройти через неё и осмотреть снаружи можно бесплатно."
+    },
+    {
+      "ref": "osm:way/96744314",
+      "title": "Złota Kamienica",
+      "category": "CULTURE",
+      "latitude": 54.348668,
+      "longitude": 18.653808,
+      "shortDescription": "Известное место Труймяста. Снаружи и с прилегающей территории смотреть бесплатно."
+    },
+    {
+      "ref": "osm:way/96749612",
+      "title": "Kaplica Królewska",
+      "category": "ARCHITECTURE",
+      "latitude": 54.350304,
+      "longitude": 18.653715,
+      "shortDescription": "Историческое здание, памятник архитектуры. Осмотр снаружи бесплатный."
+    },
+    {
+      "ref": "osm:way/969915646",
+      "title": "Bastion Wiebego",
+      "category": "ARCHITECTURE",
+      "latitude": 54.343931,
+      "longitude": 18.64522,
+      "shortDescription": "Руины исторического сооружения под открытым небом. Посмотреть можно бесплатно."
+    }
+  ]
+}

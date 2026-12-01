@@ -50,12 +50,33 @@ class MapPointsIntegrationTest {
 
     private final MockMvc mockMvc;
     private final JdbcTemplate jdbc;
+    private final FreePlacesSeeder seeder;
 
-    MapPointsIntegrationTest(MockMvc mockMvc, JdbcTemplate jdbc) {
+    MapPointsIntegrationTest(MockMvc mockMvc, JdbcTemplate jdbc, FreePlacesSeeder seeder) {
         this.mockMvc = mockMvc;
         this.jdbc = jdbc;
+        this.seeder = seeder;
     }
 
+    @Test
+    void theSeedOfFreePlacesLoadsEveryPlaceOnceHoweverOftenItRuns() throws Exception {
+        int inSeed = tools.jackson.databind.json.JsonMapper.builder().build()
+                .readTree(getClass().getResourceAsStream("/seed/free-places-trojmiasto.json")).get("places").size();
+
+        seeder.seed();
+        seeder.seed();
+
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "select count(*) from events where kind = 'PLACE' and source_ref like 'osm:%'", Integer.class))
+                .isEqualTo(inSeed)
+                .isGreaterThan(100);
+        // Sopot pier area: the seeded places are on the map like any other
+        mockMvc.perform(get("/api/map/points").param("minLat", "54.27").param("minLng", "18.43")
+                        .param("maxLat", "54.62").param("maxLng", "18.80").param("freeOnly", "true"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].kind").value(hasItem("PLACE")))
+                .andExpect(jsonPath("$[*].category").value(hasItem("VIEWPOINT")));
+    }
 
     @Test
     void placesAndUpcomingPublishedEventsInsideTheBoxAreShownToAnyone() throws Exception {
