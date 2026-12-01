@@ -38,7 +38,7 @@ public class EventMediaService {
     /** Appends the images to the event (the first one ever uploaded is the cover) and returns their public URLs. */
     public List<MediaResponse> upload(long eventId, long organizerId, List<UploadedImage> files) {
         Event event = events.findById(eventId).orElseThrow(() -> new EventNotFoundException(eventId));
-        if (event.getOrganizerId() != organizerId) {
+        if (!event.isOwnedBy(organizerId)) {
             throw new AccessDeniedException("Event " + eventId + " belongs to another organizer");
         }
         if (files.isEmpty()) {

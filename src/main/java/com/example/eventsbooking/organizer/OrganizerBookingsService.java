@@ -27,7 +27,7 @@ public class OrganizerBookingsService {
     /** The bookings of one of the caller's events, newest first, one page at a time. */
     public Page<OrganizerBookingResponse> list(long eventId, long organizerId, Pageable pageable) {
         Event event = events.findById(eventId).orElseThrow(() -> new EventNotFoundException(eventId));
-        if (event.getOrganizerId() != organizerId) {
+        if (!event.isOwnedBy(organizerId)) {
             throw new AccessDeniedException("Event " + eventId + " belongs to another organizer");
         }
         List<OrganizerBookingResponse> content = bookings.findByEvent(eventId, pageable.getPageSize(), pageable.getOffset());

@@ -72,7 +72,7 @@ class EventServiceTest {
         Pageable pageable = PageRequest.of(0, 10);
         Page<Event> page = new PageImpl<>(
                 List.of(new Event("Jazz night", null, IN_A_WEEK, 50, 7L)), pageable, 1);
-        when(repository.findByStatus(EventStatus.PUBLISHED, pageable)).thenReturn(page);
+        when(repository.findByStatusAndKind(EventStatus.PUBLISHED, EventKind.EVENT, pageable)).thenReturn(page);
 
         assertThat(service.list(pageable)).isSameAs(page);
     }

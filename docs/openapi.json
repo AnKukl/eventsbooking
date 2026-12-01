@@ -955,6 +955,68 @@
         }
       }
     },
+    "/api/map/points" : {
+      "get" : {
+        "tags" : [ "map-controller" ],
+        "operationId" : "points",
+        "parameters" : [ {
+          "name" : "minLat",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }, {
+          "name" : "minLng",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }, {
+          "name" : "maxLat",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }, {
+          "name" : "maxLng",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        }, {
+          "name" : "freeOnly",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MapPointResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/favorites" : {
       "get" : {
         "tags" : [ "favorite-controller" ],
@@ -1081,6 +1143,9 @@
           },
           "price" : {
             "type" : "number"
+          },
+          "isFree" : {
+            "type" : "boolean"
           },
           "latitude" : {
             "type" : "number"
@@ -1302,6 +1367,17 @@
           },
           "longitude" : {
             "type" : "number"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "EVENT", "PLACE" ]
+          },
+          "isFree" : {
+            "type" : "boolean"
+          },
+          "category" : {
+            "type" : "string",
+            "enum" : [ "VIEWPOINT", "FAIR", "ARCHITECTURE", "CULTURE", "OTHER" ]
           }
         }
       },
@@ -1339,6 +1415,9 @@
           "price" : {
             "type" : "number",
             "minimum" : 0.0
+          },
+          "isFree" : {
+            "type" : "boolean"
           },
           "waitlistEnabled" : {
             "type" : "boolean"
@@ -1588,6 +1667,9 @@
           "price" : {
             "type" : "number",
             "minimum" : 0.0
+          },
+          "isFree" : {
+            "type" : "boolean"
           },
           "waitlistEnabled" : {
             "type" : "boolean"
@@ -1886,6 +1968,47 @@
           "count" : {
             "type" : "integer",
             "format" : "int64"
+          }
+        }
+      },
+      "MapPointResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "EVENT", "PLACE" ]
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string",
+            "enum" : [ "VIEWPOINT", "FAIR", "ARCHITECTURE", "CULTURE", "OTHER" ]
+          },
+          "isFree" : {
+            "type" : "boolean"
+          },
+          "latitude" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "longitude" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "shortDescription" : {
+            "type" : "string"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date-time"
           }
         }
       },

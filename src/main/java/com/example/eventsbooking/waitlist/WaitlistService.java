@@ -39,6 +39,9 @@ public class WaitlistService {
         Event event = events.findById(eventId)
                 .filter(found -> found.getStatus() == EventStatus.PUBLISHED)   // a draft does not exist for the public
                 .orElseThrow(() -> new EventNotFoundException(eventId));
+        if (event.isPlace()) {
+            throw new com.example.eventsbooking.event.PlaceNotBookableException(eventId);
+        }
         if (waitlist.existsByUserIdAndEventId(userId, eventId)) {
             return false;
         }

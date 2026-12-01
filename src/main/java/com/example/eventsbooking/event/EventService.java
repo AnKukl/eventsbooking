@@ -41,7 +41,10 @@ public class EventService {
                         : request.media().stream().map(m -> new EventMedia(m.url(), m.alt())).toList());
     }
 
-    /** Public read: drafts and cancelled events do not exist for the public (the organizer uses the cabinet). */
+    /**
+     * Public read: drafts and cancelled events do not exist for the public (the organizer uses the cabinet). A place is
+     * found too: it has a page of its own, but it is never in the catalogue.
+     */
     public Event get(long id) {
         return repository.findById(id).filter(event -> event.getStatus() == EventStatus.PUBLISHED)
                 .orElseThrow(() -> new EventNotFoundException(id));
@@ -54,7 +57,7 @@ public class EventService {
     /** Published events matching the filter (see {@link EventFilter}). */
     public Page<Event> list(EventFilter filter, Pageable pageable) {
         return filter.isEmpty()
-                ? repository.findByStatus(EventStatus.PUBLISHED, pageable)
+                ? repository.findByStatusAndKind(EventStatus.PUBLISHED, EventKind.EVENT, pageable)
                 : repository.findAll(filter.toSpecification(), pageable);
     }
 
@@ -83,7 +86,7 @@ public class EventService {
     private Event ownedBy(long id, long requesterId) {
         // any status: an organizer may still change or delete a draft through these endpoints
         Event event = repository.findById(id).orElseThrow(() -> new EventNotFoundException(id));
-        if (event.getOrganizerId() != requesterId) {
+        if (!event.isOwnedBy(requesterId)) {
             throw new AccessDeniedException("Event " + id + " belongs to another organizer");
         }
         return event;

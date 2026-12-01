@@ -23,11 +23,12 @@ public record EventFilter(Instant from, Instant to, String q, BigDecimal maxPric
         return from == null && to == null && blank(q) && maxPrice == null && blank(city);
     }
 
-    /** Published events matching every given condition. */
+    /** Published events (not places) matching every given condition. */
     Specification<Event> toSpecification() {
         return (root, query, cb) -> {
             List<Predicate> all = new ArrayList<>();
             all.add(cb.equal(root.get("status"), EventStatus.PUBLISHED));
+            all.add(cb.equal(root.get("kind"), EventKind.EVENT));   // places are on the map, not in the catalogue
             if (from != null) {
                 all.add(cb.greaterThanOrEqualTo(root.get("startsAt"), from));
             }

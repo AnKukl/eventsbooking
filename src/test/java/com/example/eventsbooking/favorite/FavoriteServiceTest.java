@@ -49,7 +49,7 @@ class FavoriteServiceTest {
     @Test
     void addingTwiceIsIdempotentAndReportsNoCreation() {
         when(favorites.insertIfAbsent(7L, 5L, NOW)).thenReturn(0);
-        when(events.existsByIdAndStatus(5L, EventStatus.PUBLISHED)).thenReturn(true);
+        when(events.existsByIdAndStatusAndKind(5L, EventStatus.PUBLISHED, com.example.eventsbooking.event.EventKind.EVENT)).thenReturn(true);
 
         assertThat(service.add(7L, 5L)).isFalse();
     }
@@ -57,7 +57,7 @@ class FavoriteServiceTest {
     @Test
     void addingAnUnknownEventFailsWith404Exception() {
         when(favorites.insertIfAbsent(7L, 99L, NOW)).thenReturn(0);
-        when(events.existsByIdAndStatus(99L, EventStatus.PUBLISHED)).thenReturn(false);
+        when(events.existsByIdAndStatusAndKind(99L, EventStatus.PUBLISHED, com.example.eventsbooking.event.EventKind.EVENT)).thenReturn(false);
 
         assertThatThrownBy(() -> service.add(7L, 99L)).isInstanceOf(EventNotFoundException.class);
     }

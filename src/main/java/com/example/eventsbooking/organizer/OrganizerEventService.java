@@ -59,7 +59,8 @@ public class OrganizerEventService {
     public OrganizerEventResponse create(OrganizerEventCreateRequest request, long organizerId) {
         Event event = Event.draft(request.title(), request.description(), request.startsAt(), request.capacity(),
                 organizerId);
-        event.organizerUpdate(null, null, null, null, request.venue(), request.price(), request.waitlistEnabled());
+        event.organizerUpdate(null, null, null, null, request.venue(), null, request.waitlistEnabled());
+        event.price(request.price(), request.isFree());
         event.locate(request.latitude(), request.longitude());
         event.applyPreview(request.shortDescription(), request.audienceFit(), request.audienceNotFit(), null);
         return OrganizerEventResponse.from(events.save(event));
@@ -77,7 +78,8 @@ public class OrganizerEventService {
         }
         int capacityBefore = event.getCapacity();
         event.organizerUpdate(request.title(), request.description(), request.startsAt(), request.capacity(),
-                request.venue(), request.price(), request.waitlistEnabled());
+                request.venue(), null, request.waitlistEnabled());
+        event.price(request.price(), request.isFree());
         event.locate(request.latitude(), request.longitude());
         event.applyPreview(request.shortDescription(), request.audienceFit(), request.audienceNotFit(), null);
         event.bumpRevision();
@@ -113,7 +115,7 @@ public class OrganizerEventService {
 
     private Event owned(long eventId, long organizerId) {
         Event event = events.findById(eventId).orElseThrow(() -> new EventNotFoundException(eventId));
-        if (event.getOrganizerId() != organizerId) {
+        if (!event.isOwnedBy(organizerId)) {
             throw new AccessDeniedException("Event " + eventId + " belongs to another organizer");
         }
         return event;

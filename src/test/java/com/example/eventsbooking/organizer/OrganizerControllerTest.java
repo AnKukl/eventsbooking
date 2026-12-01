@@ -364,7 +364,7 @@ class OrganizerControllerTest {
     }
 
     private static OrganizerEventResponse response(long id, OrganizerEventStatus status) {
-        return new OrganizerEventResponse(id, "Jazz night", null, null, Instant.parse(FUTURE), 50, 0, null, null, null, null, true,
+        return new OrganizerEventResponse(id, "Jazz night", null, null, Instant.parse(FUTURE), 50, 0, null, null, false, null, null, true,
                 status, 0L, List.of(), List.of(), List.of());
     }
 }

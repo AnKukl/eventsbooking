@@ -16,12 +16,13 @@ public interface FavoriteRepository extends JpaRepository<Favorite, Long> {
 
     /**
      * Idempotent insert decided by the unique constraint, so two concurrent requests cannot both insert. Returns 1 if
-     * the row was created, 0 if it already existed or the event does not exist (the caller tells these apart).
+     * the row was created, 0 if it already existed or the event does not exist (the caller tells these apart). Places
+     * are not events and cannot be favorites.
      */
     @Modifying
     @Query(value = """
             INSERT INTO favorites (user_id, event_id, created_at)
-            SELECT CAST(:userId AS bigint), e.id, CAST(:createdAt AS timestamptz) FROM events e WHERE e.id = :eventId AND e.status = 'PUBLISHED'
+            SELECT CAST(:userId AS bigint), e.id, CAST(:createdAt AS timestamptz) FROM events e WHERE e.id = :eventId AND e.status = 'PUBLISHED' AND e.kind = 'EVENT'
             ON CONFLICT (user_id, event_id) DO NOTHING
             """, nativeQuery = true)
     int insertIfAbsent(@Param("userId") long userId, @Param("eventId") long eventId,

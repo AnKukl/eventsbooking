@@ -96,6 +96,23 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    /** Well formed, but against a business rule (booking a place, ...): 422 with a stable code. */
+    @ExceptionHandler(com.example.eventsbooking.common.BusinessRuleException.class)
+    ProblemDetail handleBusinessRule(com.example.eventsbooking.common.BusinessRuleException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+        problem.setTitle(ex.getTitle());
+        problem.setProperty("code", ex.getCode());
+        return problem;
+    }
+
+    @ExceptionHandler(com.example.eventsbooking.event.FreeEventPriceException.class)
+    ProblemDetail handleFreeEventPrice(com.example.eventsbooking.event.FreeEventPriceException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Free event with a price");
+        problem.setProperty("code", com.example.eventsbooking.event.FreeEventPriceException.CODE);
+        return problem;
+    }
+
     @ExceptionHandler(com.example.eventsbooking.common.TooManyRequestsException.class)
     ResponseEntity<ProblemDetail> handleTooManyRequests(com.example.eventsbooking.common.TooManyRequestsException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());

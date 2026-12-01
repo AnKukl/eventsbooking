@@ -31,7 +31,7 @@ public class FavoriteService {
     @Transactional
     public boolean add(long userId, long eventId) {
         boolean created = favorites.insertIfAbsent(userId, eventId, clock.instant()) == 1;
-        if (!created && !events.existsByIdAndStatus(eventId, EventStatus.PUBLISHED)) {
+        if (!created && !events.existsByIdAndStatusAndKind(eventId, EventStatus.PUBLISHED, com.example.eventsbooking.event.EventKind.EVENT)) {
             throw new EventNotFoundException(eventId);
         }
         return created;

@@ -420,6 +420,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/map/points": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["points"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/favorites": {
         parameters: {
             query?: never;
@@ -490,6 +506,7 @@ export interface components {
             bookedCount?: number;
             venue?: string;
             price?: number;
+            isFree?: boolean;
             latitude?: number;
             longitude?: number;
             waitlistEnabled?: boolean;
@@ -557,6 +574,11 @@ export interface components {
             coverUrl?: string;
             latitude?: number;
             longitude?: number;
+            /** @enum {string} */
+            kind?: "EVENT" | "PLACE";
+            isFree?: boolean;
+            /** @enum {string} */
+            category?: "VIEWPOINT" | "FAIR" | "ARCHITECTURE" | "CULTURE" | "OTHER";
         };
         OrganizerEventCreateRequest: {
             title: string;
@@ -568,6 +590,7 @@ export interface components {
             shortDescription?: string;
             venue?: string;
             price?: number;
+            isFree?: boolean;
             waitlistEnabled?: boolean;
             audienceFit?: string[];
             audienceNotFit?: string[];
@@ -650,6 +673,7 @@ export interface components {
             shortDescription?: string;
             venue?: string;
             price?: number;
+            isFree?: boolean;
             waitlistEnabled?: boolean;
             audienceFit?: string[];
             audienceNotFit?: string[];
@@ -758,6 +782,24 @@ export interface components {
         UnreadCount: {
             /** Format: int64 */
             count?: number;
+        };
+        MapPointResponse: {
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            kind?: "EVENT" | "PLACE";
+            title?: string;
+            /** @enum {string} */
+            category?: "VIEWPOINT" | "FAIR" | "ARCHITECTURE" | "CULTURE" | "OTHER";
+            isFree?: boolean;
+            /** Format: double */
+            latitude?: number;
+            /** Format: double */
+            longitude?: number;
+            shortDescription?: string;
+            imageUrl?: string;
+            /** Format: date-time */
+            date?: string;
         };
         PagedModelEventResponse: {
             content?: components["schemas"]["EventResponse"][];
@@ -1602,6 +1644,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
+    points: {
+        parameters: {
+            query: {
+                minLat: number;
+                minLng: number;
+                maxLat: number;
+                maxLng: number;
+                freeOnly?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MapPointResponse"][];
                 };
             };
         };

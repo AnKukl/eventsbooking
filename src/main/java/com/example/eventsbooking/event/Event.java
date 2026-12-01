@@ -56,14 +56,31 @@ public class Event {
     @OrderColumn(name = "position")
     private List<EventMedia> media = new ArrayList<>();
 
-    @Column(nullable = false)
+    /** Null for a place. */
     private Instant startsAt;
 
-    @Column(nullable = false)
-    private int capacity;
+    /** Null for a place. */
+    private Integer capacity;
 
-    @Column(nullable = false)
-    private long organizerId;
+    /** Null for a place: places are seeded, nobody owns them. */
+    private Long organizerId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private EventKind kind = EventKind.EVENT;
+
+    /** Free means a price of 0 (see {@link #price}); a place is always free. */
+    @Column(name = "is_free", nullable = false)
+    private boolean free;
+
+    /** Required for a place, optional for an event. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 32)
+    private PlaceCategory category;
+
+    /** Where a seeded place came from ("osm:node/123"); null for everything else. */
+    @Column(length = 64, unique = true)
+    private String sourceRef;
 
     @Column(nullable = false)
     private int bookedCount;
@@ -110,6 +127,69 @@ public class Event {
         update(title, description, startsAt, capacity, organizerId);
     }
 
+    /**
+     * A place on the map: published at once, free, with a category and a point, without a date, seats or organizer.
+     * {@code sourceRef} identifies it in its source, so a repeated seed updates it instead of adding it again.
+     */
+    public static Event place(String sourceRef, String title, PlaceCategory category, BigDecimal latitude,
+            BigDecimal longitude, String shortDescription) {
+        Event place = new Event();
+        place.kind = EventKind.PLACE;
+        place.free = true;
+        place.sourceRef = sourceRef;
+        place.updatePlace(title, category, latitude, longitude, shortDescription);
+        return place;
+    }
+
+    /** What a new seed says about this place. */
+    public void updatePlace(String title, PlaceCategory category, BigDecimal latitude, BigDecimal longitude,
+            String shortDescription) {
+        if (kind != EventKind.PLACE) {
+            throw new IllegalStateException("Event " + id + " is not a place");
+        }
+        if (category == null || latitude == null || longitude == null) {
+            throw new IllegalArgumentException("A place needs a category and both coordinates");
+        }
+        this.title = title;
+        this.category = category;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.shortDescription = shortDescription == null ? "" : shortDescription;
+    }
+
+    /**
+     * Sets the price and whether the event is free; {@code null} keeps what is stored. Free means a price of 0: free
+     * with a price above 0, or not free with a price of 0, is refused; a price of 0 alone makes the event free.
+     */
+    public void price(BigDecimal price, Boolean free) {
+        if (Boolean.TRUE.equals(free)) {
+            if (price != null && price.signum() > 0) {
+                throw new FreeEventPriceException("A free event costs 0, not " + price.toPlainString());
+            }
+            this.price = BigDecimal.ZERO;
+            this.free = true;
+        } else if (Boolean.FALSE.equals(free)) {
+            if (price != null && price.signum() == 0) {
+                throw new FreeEventPriceException("An event that is not free needs a price above 0");
+            }
+            if (price != null) {
+                this.price = price;
+            }
+            this.free = false;
+        } else if (price != null) {
+            this.price = price;
+            this.free = price.signum() == 0;
+        }
+    }
+
+    public boolean isOwnedBy(long userId) {
+        return organizerId != null && organizerId == userId;
+    }
+
+    public boolean isPlace() {
+        return kind == EventKind.PLACE;
+    }
+
     /** Takes one seat. */
     public void book() {
         book(1);
@@ -120,6 +200,9 @@ public class Event {
      * contention between concurrent bookings.
      */
     public void book(int seats) {
+        if (isPlace()) {
+            throw new PlaceNotBookableException(id);
+        }
         if (seats < 1 || bookedCount + seats > capacity) {
             throw new EventFullException(id);
         }
@@ -167,9 +250,7 @@ public class Event {
         if (venue != null) {
             this.venue = venue.isBlank() ? null : venue.strip();
         }
-        if (price != null) {
-            this.price = price;
-        }
+        price(price, null);
         if (waitlistEnabled != null) {
             this.waitlistEnabled = waitlistEnabled;
         }
@@ -246,8 +327,11 @@ public class Event {
         }
     }
 
-    /** Seats left or not; derived from the counters, never stored. */
+    /** Seats left or not; derived from the counters, never stored. A place has no seats: null. */
     public SeatStatus seatStatus() {
+        if (isPlace()) {
+            return null;
+        }
         return bookedCount >= capacity ? SeatStatus.SOLD_OUT : SeatStatus.AVAILABLE;
     }
 
@@ -303,12 +387,30 @@ public class Event {
         return startsAt;
     }
 
-    public int getCapacity() {
+    /** Null for a place. */
+    public Integer getCapacity() {
         return capacity;
     }
 
-    public long getOrganizerId() {
+    /** Null for a place. */
+    public Long getOrganizerId() {
         return organizerId;
+    }
+
+    public EventKind getKind() {
+        return kind;
+    }
+
+    public boolean isFree() {
+        return free;
+    }
+
+    public PlaceCategory getCategory() {
+        return category;
+    }
+
+    public String getSourceRef() {
+        return sourceRef;
     }
 
     public int getBookedCount() {

@@ -155,6 +155,9 @@ public class BookingService {
         Event event = events.findById(eventId)
                 .filter(found -> found.getStatus() == EventStatus.PUBLISHED)   // a draft does not exist for bookers
                 .orElseThrow(() -> new EventNotFoundException(eventId));
+        if (event.isPlace()) {
+            throw new com.example.eventsbooking.event.PlaceNotBookableException(eventId);
+        }
         Instant now = clock.instant();
         if (!event.getStartsAt().isAfter(now)) {
             throw new EventAlreadyStartedException(eventId);

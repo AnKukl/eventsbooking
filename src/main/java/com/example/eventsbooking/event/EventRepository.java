@@ -9,10 +9,13 @@ import org.springframework.data.repository.query.Param;
 public interface EventRepository extends JpaRepository<Event, Long>,
         org.springframework.data.jpa.repository.JpaSpecificationExecutor<Event> {
 
-    /** The public catalog: only published events. */
-    Page<Event> findByStatus(EventStatus status, Pageable pageable);
+    /** The public catalog: only published events, never places. */
+    Page<Event> findByStatusAndKind(EventStatus status, EventKind kind, Pageable pageable);
 
-    boolean existsByIdAndStatus(long id, EventStatus status);
+    boolean existsByIdAndStatusAndKind(long id, EventStatus status, EventKind kind);
+
+    /** Seeded places, to update them instead of adding them again. */
+    java.util.List<Event> findBySourceRefIn(java.util.Collection<String> sourceRefs);
 
     // ---- the organizer's own events ----
 
