@@ -5,10 +5,17 @@
 Мероприятия и бронирование мест: REST API на Spring Boot 4 (Java 25, PostgreSQL, Kafka, JWT в HttpOnly cookie) и
 веб-интерфейс на React (Vite, TypeScript) по утверждённым макетам из [design/](design/README.md).
 Правила разработки и команды — [CLAUDE.md](CLAUDE.md), архитектурные решения — [docs/decisions.md](docs/decisions.md).
+Страница проекта на английском (скриншоты, запуск, справочник API): <https://ankukl.github.io/eventsbooking/>
+(исходники в [site/](site/), публикует workflow `Pages`).
 
 ## Запуск одной командой
 
+Все команды `docker compose` выполняются из папки проекта, где лежит `compose.yaml`; из другой папки Docker отвечает
+`no configuration file provided: not found`.
+
 ```
+git clone https://github.com/AnKukl/eventsbooking.git
+cd eventsbooking
 # PowerShell: секрет на сессию (минимум 32 байта), без него compose не стартует
 $env:JWT_SECRET = [Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }) -as [byte[]])
 docker compose up -d --build

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eventsbooking</title>
+  <meta name="description" content="Events and seat booking: a Spring Boot 4 REST API with a React web interface. Screenshots, how to run it locally and the API reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./">events<span>booking</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#screens">Screens</a>
+      <a href="#run">Run it</a>
+      <a href="#try">Walkthrough</a>
+      <a href="api.html">API reference</a>
+      <a href="https://github.com/AnKukl/eventsbooking">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Find an event, hold a seat, confirm it.</h1>
+      <p class="lead">eventsbooking is a web app for publishing events and booking seats. Organizers create and publish
+        events with photos; visitors browse, search, save favourites and book with a 10-minute hold.</p>
+      <div class="buttons">
+        <a class="button" href="#run">Run it locally</a>
+        <a class="button secondary" href="https://github.com/AnKukl/eventsbooking">Source on GitHub</a>
+        <a class="button secondary" href="api.html">API reference</a>
+      </div>
+      <p class="note">This page is a description of the project, not a live demo. The app needs its server, a PostgreSQL
+        database and Kafka, so you run it on your own machine with one Docker command (below). It takes about
+        5–15 minutes the first time.</p>
+    </section>
+
+    <section id="screens" aria-labelledby="screens-title">
+      <h2 id="screens-title">Screens</h2>
+      <div class="shots">
+        <figure>
+          <img src="screenshots/home.png" alt="Home page: a bento grid of event cards with photos, dates and prices" loading="lazy">
+          <figcaption>Home page: events as a bento grid.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/preview.png" alt="Full-screen preview of an event that opens on hover" loading="lazy">
+          <figcaption>Hover preview: who the event is for and who it is not for.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/booking.png" alt="Booking page with seat count and a countdown of the hold" loading="lazy">
+          <figcaption>Booking: seats are held for 10 minutes while you confirm.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/organizer.png" alt="Organizer area with a list of own events and their status" loading="lazy">
+          <figcaption>Organizer area: drafts, published events, bookings and sales.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="what-title">
+      <h2 id="what-title">What is inside</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Backend</h3>
+          <p>Spring Boot 4 on Java 25. REST API with errors as RFC 9457 Problem Details, Flyway migrations,
+            optimistic locking for seats, idempotent booking requests.</p>
+        </div>
+        <div class="card">
+          <h3>Data and messaging</h3>
+          <p>PostgreSQL keeps all state. Kafka carries "booking created" events to a consumer that writes
+            notifications without duplicates.</p>
+        </div>
+        <div class="card">
+          <h3>Web interface</h3>
+          <p>React 19, TypeScript and Vite, served by nginx. Search with filters in the URL, map (OpenStreetMap),
+            week view, personal and organizer areas.</p>
+        </div>
+        <div class="card">
+          <h3>Security</h3>
+          <p>Session in HttpOnly cookies (JavaScript never sees the token), refresh-token rotation, CSRF check by
+            Origin, rate limits on login and registration.</p>
+        </div>
+        <div class="card">
+          <h3>Roles</h3>
+          <p>Everyone can browse. Users book and keep favourites. Organizers, who register with a secret invite code,
+            create, publish and manage events.</p>
+        </div>
+        <div class="card">
+          <h3>Tests</h3>
+          <p>Backend tests with Testcontainers, frontend unit tests with Vitest, browser journeys with Playwright.
+            All of them run in GitHub Actions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="run" aria-labelledby="run-title">
+      <h2 id="run-title">Run it on your machine</h2>
+      <p>You need <a href="https://git-scm.com/downloads">Git</a> and
+        <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> (on Linux: Docker Engine with the
+        Compose plugin). Java, Maven and Node.js are <strong>not</strong> needed: everything is built inside Docker.
+        Give Docker about 4 GB of memory and keep ports 8090, 8080, 5432 and 9092 free.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Clone the repository and go into its folder.</strong> Every <code>docker compose</code> command must
+          run inside this folder, where <code>compose.yaml</code> is. Otherwise Docker answers
+          <code>no configuration file provided: not found</code>.
+<pre>git clone https://github.com/AnKukl/eventsbooking.git
+cd eventsbooking</pre>
+        </li>
+        <li>
+          <strong>Set two secrets for this terminal.</strong> <code>JWT_SECRET</code> signs the login tokens and has
+          no default, so nothing starts without it. <code>ORGANIZER_INVITE_CODE</code> is any code you make up:
+          whoever enters it at registration becomes an organizer.
+          <h3>Windows (PowerShell)</h3>
+<pre>$env:JWT_SECRET = [Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }) -as [byte[]])
+$env:ORGANIZER_INVITE_CODE = "my-invite-code"</pre>
+          <h3>macOS / Linux</h3>
+<pre>export JWT_SECRET="$(openssl rand -base64 48)"
+export ORGANIZER_INVITE_CODE="my-invite-code"</pre>
+          The variables live only in this terminal. Open a new one and you set them again.
+        </li>
+        <li>
+          <strong>Build and start.</strong>
+<pre>docker compose up -d --build
+docker compose ps</pre>
+          Wait until <code>postgres</code>, <code>kafka</code> and <code>app</code> are <em>healthy</em> and
+          <code>frontend</code> is <em>running</em>. The first build takes 5–15 minutes; on a slow laptop the app
+          needs up to 3 more minutes to become healthy.
+        </li>
+        <li>
+          <strong>Open <a href="http://localhost:8090">http://localhost:8090</a>.</strong> The catalogue is empty on a
+          fresh database: events appear once an organizer publishes them (next section). The interactive API
+          documentation is at <a href="http://localhost:8080/swagger-ui.html">http://localhost:8080/swagger-ui.html</a>.
+        </li>
+      </ol>
+
+      <h3>Stop and start again</h3>
+<pre>docker compose stop      # stop, keep everything
+docker compose start     # start again (set JWT_SECRET first)
+docker compose down      # remove the containers, keep the data
+docker compose down -v   # remove the containers AND all data</pre>
+    </section>
+
+    <section id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Walkthrough</h2>
+      <h3>1. Publish an event as an organizer</h3>
+      <ol>
+        <li>Open <code>/register</code> and register with any email, a password of at least 8 characters and the
+          invite code you set.</li>
+        <li>Go to <code>/organizer</code> and create an event: title, a future date and a capacity. The editor saves
+          the draft by itself.</li>
+        <li>Add a venue, a price and at least one photo (JPG, PNG or WebP up to 8 MB), then press
+          <strong>Publish</strong>. If something is missing, the editor lists what.</li>
+      </ol>
+      <h3>2. Book a seat as a visitor</h3>
+      <ol>
+        <li>Log out and register a second account without an invite code.</li>
+        <li>On the home page hover a card for the preview and press the heart to save it.</li>
+        <li>Open the event, press <strong>Book</strong>, choose up to 4 seats and confirm before the 10-minute hold
+          runs out.</li>
+        <li>Open <code>/account</code>: the booking, favourites, profile and a notification delivered through Kafka
+          are there.</li>
+      </ol>
+      <h3>3. More to try</h3>
+      <div class="table">
+        <table>
+          <thead><tr><th>Where</th><th>What to look at</th></tr></thead>
+          <tbody>
+            <tr><td><code>/search</code></td><td>Filters are kept in the URL, so a search can be shared as a link.</td></tr>
+            <tr><td><code>/map</code></td><td>Events on an OpenStreetMap map.</td></tr>
+            <tr><td><code>/events</code></td><td>Events of the week.</td></tr>
+            <tr><td>Capacity 1</td><td>Once booked, the event is sold out and offers a waitlist; a cancellation notifies the first in line.</td></tr>
+            <tr><td><code>/account/profile</code> signed out</td><td>You are sent to the login page and brought back after signing in.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="trouble-title">
+      <h2 id="trouble-title">If something goes wrong</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td><code>no configuration file provided: not found</code></td><td>You are not in the project folder. Run <code>cd eventsbooking</code> (the folder you cloned) first.</td></tr>
+            <tr><td><code>Set JWT_SECRET (at least 32 bytes)</code></td><td>Set the secrets (step 2) in the same terminal.</td></tr>
+            <tr><td><code>port is already allocated</code></td><td>Pick other ports: <code>FRONTEND_PORT=8091</code>, <code>APP_PORT=8083</code>, then <code>docker compose up -d</code>.</td></tr>
+            <tr><td>The app never becomes healthy</td><td>Read <code>docker compose logs app</code>. Usually Docker has too little memory.</td></tr>
+            <tr><td>The invite code does not make you an organizer</td><td>The stack was started without <code>ORGANIZER_INVITE_CODE</code>. Set it and run <code>docker compose up -d</code> again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/AnKukl/eventsbooking">github.com/AnKukl/eventsbooking</a> ·
+    <a href="api.html">API reference</a> ·
+    <a href="https://github.com/AnKukl/eventsbooking/blob/main/docs/decisions.md">Design decisions</a>
+  </footer>
+</div>
+</body>
+</html>
