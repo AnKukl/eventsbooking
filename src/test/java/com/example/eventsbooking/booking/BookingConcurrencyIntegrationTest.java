@@ -98,10 +98,10 @@ class BookingConcurrencyIntegrationTest {
         List<Object> results = runInParallel(tasks.toArray(new Callable[0]));
 
         long successes = results.stream().filter(r -> r instanceof Booking).count();
-        assertThat(successes).isLessThanOrEqualTo(capacity).isPositive();
-        // every failure is a business conflict (HTTP 409), never an unexpected error
+        // every seat is sold and every other request is told the event is full, never "retry"
+        assertThat(successes).isEqualTo(capacity);
         assertThat(results).filteredOn(r -> !(r instanceof Booking))
-                .allMatch(r -> r instanceof EventFullException || r instanceof ConcurrentBookingException);
+                .allMatch(r -> r instanceof EventFullException);
         assertThat(bookingRepository.countByEventId(event.getId())).isEqualTo(successes);
         assertThat(eventRepository.findById(event.getId()).orElseThrow().getBookedCount())
                 .isEqualTo((int) successes);

@@ -14,6 +14,14 @@ public interface EventRepository extends JpaRepository<Event, Long>,
 
     boolean existsByIdAndStatusAndKind(long id, EventStatus status, EventKind kind);
 
+    /**
+     * The event with its row locked until the transaction ends (SELECT ... FOR UPDATE). Bookings of one event take their
+     * turn on this lock instead of racing on the version and running out of retries (docs/decisions.md, 020).
+     */
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT e FROM Event e WHERE e.id = :id")
+    java.util.Optional<Event> findByIdForUpdate(@Param("id") long id);
+
     /** Seeded places, to update them instead of adding them again. */
     java.util.List<Event> findBySourceRefIn(java.util.Collection<String> sourceRefs);
 

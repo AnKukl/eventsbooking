@@ -26,13 +26,12 @@ import java.util.function.Supplier;
 /**
  * Booking, confirmation and cancellation.
  *
- * <h2>Why optimistic locking (@Version on Event)</h2>
- * Booking and cancelling change {@code Event.bookedCount}, so two transactions that read the same state cannot both
- * commit: the loser gets an {@link OptimisticLockingFailureException} and is simply retried (it either takes what is left
- * or sees the event is full and answers 409). No database locks are held between reading and writing, and there are no
- * deadlocks. Second line of defence: a unique index on the active booking per (event, user) and
- * {@code CHECK (booked_count <= capacity)}. The trade-off, and when to use an atomic UPDATE instead, are in
- * docs/decisions.md.
+ * <h2>Locking</h2>
+ * A booking reads its event with {@code SELECT ... FOR UPDATE}: the bookings of one event take turns, each sees the
+ * seats the previous one left and gets a definite answer (a seat or 409 EVENT_IS_FULL), never "retry" while seats are
+ * free. {@code @Version} on Event stays: cancellations, expired holds and organizer edits still use optimistic locking,
+ * and a version conflict is retried. Last line of defence: a unique index on the active booking per (event, user) and
+ * {@code CHECK (booked_count <= capacity)}. Why, and what was not done: docs/decisions.md, 001 and 020.
  *
  * <h2>Life of a booking</h2>
  * <ul>
@@ -152,7 +151,8 @@ public class BookingService {
         if (key != null && !idempotencyKeys.claim(userId, key, eventId, seats)) {
             return replay(userId, key, eventId, seats);
         }
-        Event event = events.findById(eventId)
+        // the row lock makes the bookings of one event take turns: each one sees the seats the previous one left
+        Event event = events.findByIdForUpdate(eventId)
                 .filter(found -> found.getStatus() == EventStatus.PUBLISHED)   // a draft does not exist for bookers
                 .orElseThrow(() -> new EventNotFoundException(eventId));
         if (event.isPlace()) {

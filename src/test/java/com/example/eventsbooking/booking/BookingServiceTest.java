@@ -125,7 +125,7 @@ class BookingServiceTest {
         Event draft = new Event("Draft", null, STARTS, 10, 1L);
         ReflectionTestUtils.setField(draft, "id", 1L);
         ReflectionTestUtils.setField(draft, "status", com.example.eventsbooking.event.EventStatus.DRAFT);
-        when(events.findById(1L)).thenReturn(Optional.of(draft));
+        when(events.findByIdForUpdate(1L)).thenReturn(Optional.of(draft));
 
         assertThatThrownBy(() -> service.book(1L, 10L, 1, null)).isInstanceOf(EventNotFoundException.class);
     }
@@ -134,14 +134,14 @@ class BookingServiceTest {
     void aStartedEventCannotBeBooked() {
         Event event = new Event("Started", null, NOW, 10, 1L);
         ReflectionTestUtils.setField(event, "id", 1L);
-        when(events.findById(1L)).thenReturn(Optional.of(event));
+        when(events.findByIdForUpdate(1L)).thenReturn(Optional.of(event));
 
         assertThatThrownBy(() -> service.book(1L, 10L, 1, null)).isInstanceOf(EventAlreadyStartedException.class);
     }
 
     @Test
     void anUnknownEventIsNotFound() {
-        when(events.findById(99L)).thenReturn(Optional.empty());
+        when(events.findByIdForUpdate(99L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.book(99L, 10L, 1, null)).isInstanceOf(EventNotFoundException.class);
     }
@@ -252,7 +252,8 @@ class BookingServiceTest {
     private Event event(int capacity) {
         Event event = new Event("Jazz night", null, STARTS, capacity, 1L);
         ReflectionTestUtils.setField(event, "id", 1L);
-        when(events.findById(1L)).thenReturn(Optional.of(event));
+        // a booking reads its event with the row lock (decisions.md, 020)
+        when(events.findByIdForUpdate(1L)).thenReturn(Optional.of(event));
         when(bookings.saveAndFlush(any(Booking.class))).thenAnswer(invocation -> {
             Booking saved = invocation.getArgument(0);
             if (saved.getId() == null) {
