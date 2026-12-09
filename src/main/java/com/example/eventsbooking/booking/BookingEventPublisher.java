@@ -1,9 +1,6 @@
 package com.example.eventsbooking.booking;
 
-import org.apache.kafka.clients.producer.ProducerRecord;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
+import com.example.eventsbooking.outbox.Outbox;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -11,24 +8,23 @@ import java.time.Clock;
 import java.util.UUID;
 
 /**
- * Publishes {@link BookingCreated}. It is called by {@link BookingService} only <em>after</em> the booking
- * transaction has committed, so consumers never hear about a booking that was rolled back.
+ * Announces {@link BookingCreated} through the transactional outbox. {@link BookingService} calls it inside the
+ * confirmation transaction: the message is committed together with the confirmed booking, or rolled back with it,
+ * and {@code OutboxRelay} sends it to Kafka afterwards. A crash between the commit and the send no longer loses the
+ * message (decision 021).
  *
- * <p>Failure to publish is logged and swallowed: the booking is already committed and must not be reported to
- * the client as failed. The price is that a crash between commit and send loses the event (the dual-write
- * problem); the transactional outbox described in docs/decisions.md closes that gap.
+ * <p>A failed write is not swallowed: it fails the confirmation, which is then rolled back, instead of committing a
+ * confirmed booking that nobody will hear about.
  */
 @Component
 public class BookingEventPublisher {
 
-    private static final Logger log = LoggerFactory.getLogger(BookingEventPublisher.class);
-
-    private final KafkaTemplate<String, String> kafka;
+    private final Outbox outbox;
     private final JsonMapper mapper;
     private final Clock clock;
 
-    public BookingEventPublisher(KafkaTemplate<String, String> kafka, JsonMapper mapper, Clock clock) {
-        this.kafka = kafka;
+    public BookingEventPublisher(Outbox outbox, JsonMapper mapper, Clock clock) {
+        this.outbox = outbox;
         this.mapper = mapper;
         this.clock = clock;
     }
@@ -36,19 +32,8 @@ public class BookingEventPublisher {
     public void publish(Booking booking) {
         BookingCreated event = new BookingCreated(UUID.randomUUID(), booking.getId(), booking.getEventId(),
                 booking.getUserId(), clock.instant());
-        try {
-            // key = bookingId: events of one booking stay ordered within a partition
-            kafka.send(new ProducerRecord<>(BookingCreated.TOPIC, String.valueOf(event.bookingId()),
-                            mapper.writeValueAsString(event)))
-                    .whenComplete((result, error) -> {
-                        if (error != null) {
-                            log.error("BookingCreated {} for booking {} was not delivered",
-                                    event.eventId(), event.bookingId(), error);
-                        }
-                    });
-        } catch (RuntimeException e) {
-            log.error("BookingCreated {} for booking {} could not be published",
-                    event.eventId(), event.bookingId(), e);
-        }
+        // key = bookingId: messages of one booking stay ordered within a partition
+        outbox.append(BookingCreated.TOPIC, String.valueOf(event.bookingId()), event.eventId(),
+                mapper.writeValueAsString(event));
     }
 }

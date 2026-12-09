@@ -103,14 +103,11 @@ public class BookingService {
 
     /**
      * HOLD to CONFIRMED (the payment stage will call this when the payment succeeds). Confirming a booking that is
-     * already confirmed is harmless. The Kafka message is sent only after the transaction has committed.
+     * already confirmed is harmless. BookingCreated is written to the outbox in the same transaction; the outbox relay
+     * sends it to Kafka after the commit.
      */
     public Booking confirm(long bookingId, long requesterId) {
-        Confirmation confirmation = transaction.execute(status -> confirmOnce(bookingId, requesterId));
-        if (confirmation.changed()) {
-            publisher.publish(confirmation.booking());
-        }
-        return confirmation.booking();
+        return transaction.execute(status -> confirmOnce(bookingId, requesterId));
     }
 
     /**
@@ -186,13 +183,10 @@ public class BookingService {
         return new BookingOutcome(booking, false);
     }
 
-    private record Confirmation(Booking booking, boolean changed) {
-    }
-
-    private Confirmation confirmOnce(long bookingId, long requesterId) {
+    private Booking confirmOnce(long bookingId, long requesterId) {
         Booking booking = ownBooking(bookingId, requesterId);
         if (booking.getStatus() == BookingStatus.CONFIRMED) {
-            return new Confirmation(booking, false);
+            return booking;   // already announced when it was confirmed
         }
         if (booking.getStatus() != BookingStatus.HOLD) {
             throw new BookingNotOnHoldException(bookingId);
@@ -202,7 +196,9 @@ public class BookingService {
             throw new HoldExpiredException();
         }
         booking.confirm(now);
-        return new Confirmation(bookings.saveAndFlush(booking), true);
+        Booking confirmed = bookings.saveAndFlush(booking);
+        publisher.publish(confirmed);   // outbox row in this transaction: committed with the booking or not at all
+        return confirmed;
     }
 
     private Booking cancelOnce(long bookingId, long requesterId, CancellationReason reason) {

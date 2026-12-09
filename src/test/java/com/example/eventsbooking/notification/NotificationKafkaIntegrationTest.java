@@ -4,6 +4,7 @@ import com.example.eventsbooking.booking.BookingService;
 import com.example.eventsbooking.event.Event;
 import com.example.eventsbooking.event.EventRequest;
 import com.example.eventsbooking.event.EventService;
+import com.example.eventsbooking.outbox.OutboxRelay;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -23,7 +24,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-/** Real Kafka and PostgreSQL in containers: publisher, topic, consumer and idempotency end to end. */
+/** Real Kafka and PostgreSQL in containers: outbox, relay, topic, consumer and idempotency end to end. */
 @SpringBootTest(properties = {
         "spring.flyway.enabled=true",
         "spring.jpa.hibernate.ddl-auto=validate",
@@ -49,13 +50,15 @@ class NotificationKafkaIntegrationTest {
     private final BookingService bookingService;
     private final KafkaTemplate<String, String> kafka;
     private final JdbcTemplate jdbc;
+    private final OutboxRelay relay;
 
     NotificationKafkaIntegrationTest(EventService eventService, BookingService bookingService,
-            KafkaTemplate<String, String> kafka, JdbcTemplate jdbc) {
+            KafkaTemplate<String, String> kafka, JdbcTemplate jdbc, OutboxRelay relay) {
         this.eventService = eventService;
         this.bookingService = bookingService;
         this.kafka = kafka;
         this.jdbc = jdbc;
+        this.relay = relay;
     }
 
     @Test
@@ -64,7 +67,8 @@ class NotificationKafkaIntegrationTest {
                 Instant.now().plus(10, ChronoUnit.DAYS), 5), 1L);
 
         long bookingId = bookingService.book(event.getId(), 42L).getId();
-        bookingService.confirm(bookingId, 42L);   // the message is published when the booking is confirmed
+        bookingService.confirm(bookingId, 42L);   // the message goes to the outbox when the booking is confirmed
+        assertThat(relay.publishPending()).isEqualTo(1);   // scheduling is off in tests: the relay is run by hand
 
         await().atMost(Duration.ofSeconds(30)).untilAsserted(() ->
                 assertThat(count("booking_id = ?", bookingId)).isEqualTo(1));

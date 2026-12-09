@@ -39,8 +39,9 @@ class BookingServiceTest {
     private final ApplicationEventPublisher spring = mock(ApplicationEventPublisher.class);
     private final PaymentGateway payments = mock(PaymentGateway.class);
     private final IdempotencyKeys keys = mock(IdempotencyKeys.class);
+    private final PlatformTransactionManager transactions = mock(PlatformTransactionManager.class);
     private final BookingService service = new BookingService(events, bookings,
-            mock(PlatformTransactionManager.class), Clock.fixed(NOW, ZoneOffset.UTC),
+            transactions, Clock.fixed(NOW, ZoneOffset.UTC),
             new BookingProperties(Duration.ofHours(24), 4, Duration.ofMinutes(10)), kafka, spring, payments, keys);
 
     // ---------- booking holds the seats ----------
@@ -194,7 +195,7 @@ class BookingServiceTest {
     // ---------- confirm ----------
 
     @Test
-    void confirmingAHoldMakesItConfirmedAndAnnouncesItAfterTheCommit() {
+    void confirmingAHoldMakesItConfirmedAndAnnouncesItInTheSameTransaction() {
         Booking hold = holdOf(5L, 1);
         when(bookings.saveAndFlush(any(Booking.class))).thenAnswer(returnsFirstArg());
 
@@ -202,7 +203,10 @@ class BookingServiceTest {
 
         assertThat(confirmed.getStatus()).isEqualTo(BookingStatus.CONFIRMED);
         assertThat(confirmed).isSameAs(hold);
-        verify(kafka).publish(hold);
+        // the message goes to the outbox before the commit: both are committed together or not at all
+        var order = org.mockito.Mockito.inOrder(kafka, transactions);
+        order.verify(kafka).publish(hold);
+        order.verify(transactions).commit(any());
     }
 
     @Test
